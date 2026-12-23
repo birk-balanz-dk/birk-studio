@@ -1,26 +1,685 @@
 <!DOCTYPE html>
 <html lang="da">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="HJEMVÆRK fra BIRK STUDIO. Personlige nordiske arkitekturplakater skabt ud fra et foto af et sted, der betyder noget for dig.">
-<title>HJEMVÆRK | BIRK STUDIO</title>
-<style>
-:root{--paper:#f8f6f1;--ink:#2b302b;--muted:#606861;--green:#42584c;--oak:#b59a76;--line:#deded5;--white:#fff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;line-height:1.6}img{display:block;max-width:100%}a{color:inherit}button{font:inherit}button,a{touch-action:manipulation}:focus-visible{outline:3px solid #a17f43;outline-offset:4px}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}header{border-bottom:1px solid var(--line)}.top{min-height:85px;display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{font-size:1.2rem;font-weight:750;letter-spacing:.19em;text-decoration:none;white-space:nowrap}.nav{display:flex;gap:22px;font-size:.88rem}.nav a{text-decoration:none}.eyebrow{font-size:.73rem;letter-spacing:.19em;text-transform:uppercase;font-weight:700;color:var(--green)}h1,h2,h3,p{margin-top:0}h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(3rem,6.9vw,6.4rem);letter-spacing:-.05em;line-height:1.07;margin-bottom:23px}h2{font-family:Georgia,serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:400;line-height:1.14;letter-spacing:-.035em}h3{font-size:1.2rem}p{color:var(--muted)}.hero{display:grid;grid-template-columns:.9fr 1fr;align-items:center;gap:clamp(24px,5vw,90px);padding:75px 0}.hero-copy{max-width:500px}.hero-copy>p{font-size:1.13rem}.hero-gallery{background:#e7e7dc;padding:34px 12%;box-shadow:inset 0 0 0 1px #ddddcf}.art-frame{background:#c5ab87;padding:9px;box-shadow:0 15px 32px #1a211c33;max-width:410px;margin:auto}.art-frame img{width:100%;height:auto;border:14px solid #fcfcfa;background:white}.art-caption{text-align:center;font-size:.76rem;color:var(--muted);margin-top:15px}.button{display:inline-block;background:var(--ink);color:white;text-decoration:none;border:1px solid var(--ink);padding:13px 25px;font-weight:650;border-radius:3px;cursor:pointer}.button:hover{background:var(--green);border-color:var(--green)}.secondary{background:transparent;color:var(--ink)}.secondary:hover{color:white}.intro{padding:75px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}.intro p{max-width:650px;margin:0 auto}.section{padding:86px 0}.section-head{max-width:710px;margin-bottom:35px}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:28px}.gallery figure{margin:0;background:#e9e8df;padding:35px;display:flex;flex-direction:column;align-items:center}.gallery img{max-height:520px;width:auto;box-shadow:0 7px 20px #2222}.gallery figcaption{font-size:.82rem;color:var(--muted);margin-top:20px;text-align:center}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}.step{border-top:1px solid var(--oak);padding-top:20px}.step .number{font-family:Georgia,serif;font-size:2rem;color:var(--green)}.product{background:#eaece5;padding:85px 0}.product-inner{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.product-box{background:white;padding:36px;border:1px solid var(--line)}.price{font-size:2.2rem;color:var(--ink);font-weight:700;margin:8px 0}.small{font-size:.8rem}.product ul{list-style:none;padding:0;margin:24px 0}.product li{padding:8px 0;border-bottom:1px solid #eaeae6}.product li::before{content:'✓';color:var(--green);margin-right:12px}.faq{max-width:740px;margin:auto}.faq details{border-bottom:1px solid var(--line);padding:15px 0}.faq summary{font-weight:650;cursor:pointer}.faq details p{margin:12px 0 4px}.contact{background:var(--ink);color:white;text-align:center;padding:82px 0}.contact h2{color:white}.contact p{color:#d5dbd4;max-width:620px;margin:0 auto 25px}.contact .button{background:white;color:var(--ink);border-color:white}.contact .button:hover{background:#e1e8dd}footer{background:#1d231f;color:#cdd2cc;padding:35px 0;font-size:.82rem}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer p{color:#cdd2cc;margin:0}.skip{position:absolute;top:-100px;left:10px;background:white;padding:10px;z-index:10}.skip:focus{top:10px}@media(max-width:720px){.top{flex-direction:column;justify-content:center;padding:15px 0}.nav{gap:14px;flex-wrap:wrap;justify-content:center}.hero{grid-template-columns:1fr;padding:47px 0}.hero-gallery{order:-1;padding:23px 17%}.section{padding:60px 0}.intro{padding:55px 0}.gallery,.steps,.product-inner{grid-template-columns:1fr}.product-inner{gap:24px}.product{padding:55px 0}.gallery figure{padding:20px}.product-box{padding:25px}.contact{padding:65px 0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="HJEMVÆRK fra BIRK STUDIO. Personlige nordiske arkitekturplakater skabt ud fra et foto af et sted, der betyder noget for dig.">
+    <title>HJEMVÆRK | BIRK STUDIO</title>
+
+    <style>
+        /* =========================================
+           1. FARVER & GRUNDLÆGGENDE INDSTILLINGER
+           ========================================= */
+        :root {
+            --paper: #f8f6f1;
+            --ink: #2b302b;
+            --muted: #606861;
+            --green: #42584c;
+            --oak: #b59a76;
+            --line: #deded5;
+            --white: #fff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        button, a {
+            touch-action: manipulation;
+        }
+
+        :focus-visible {
+            outline: 3px solid #a17f43;
+            outline-offset: 4px;
+        }
+
+        .wrap {
+            width: min(1100px, calc(100% - 40px));
+            margin: auto;
+        }
+
+        /* =========================================
+           2. HEADER & NAVIGATION
+           ========================================= */
+        header {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .top {
+            min-height: 85px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 1.2rem;
+            font-weight: 750;
+            letter-spacing: 0.19em;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .nav {
+            display: flex;
+            gap: 22px;
+            font-size: 0.88rem;
+        }
+
+        .nav a {
+            text-decoration: none;
+        }
+
+        /* =========================================
+           3. TYPOGRAFI
+           ========================================= */
+        .eyebrow {
+            font-size: 0.73rem;
+            letter-spacing: 0.19em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--green);
+        }
+
+        h1, h2, h3, p {
+            margin-top: 0;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(3rem, 6.9vw, 6.4rem);
+            letter-spacing: -0.05em;
+            line-height: 1.07;
+            margin-bottom: 23px;
+        }
+
+        h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 400;
+            line-height: 1.14;
+            letter-spacing: -0.035em;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+        }
+
+        p {
+            color: var(--muted);
+        }
+
+        /* =========================================
+           4. HERO-SEKTION (Øverst på siden)
+           ========================================= */
+        .hero {
+            display: grid;
+            grid-template-columns: 0.9fr 1fr;
+            align-items: center;
+            gap: clamp(24px, 5vw, 90px);
+            padding: 75px 0;
+        }
+
+        .hero-copy {
+            max-width: 500px;
+        }
+
+        .hero-copy > p {
+            font-size: 1.13rem;
+        }
+
+        .hero-gallery {
+            background: #e7e7dc;
+            padding: 34px 12%;
+            box-shadow: inset 0 0 0 1px #ddddcf;
+        }
+
+        .art-frame {
+            background: #c5ab87;
+            padding: 9px;
+            box-shadow: 0 15px 32px #1a211c33;
+            max-width: 410px;
+            margin: auto;
+        }
+
+        .art-frame img {
+            width: 100%;
+            height: auto;
+            border: 14px solid #fcfcfa;
+            background: white;
+        }
+
+        .art-caption {
+            text-align: center;
+            font-size: 0.76rem;
+            color: var(--muted);
+            margin-top: 15px;
+        }
+
+        /* =========================================
+           5. KNAPPER
+           ========================================= */
+        .button {
+            display: inline-block;
+            background: var(--ink);
+            color: white;
+            text-decoration: none;
+            border: 1px solid var(--ink);
+            padding: 13px 25px;
+            font-weight: 650;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .button:hover {
+            background: var(--green);
+            border-color: var(--green);
+        }
+
+        .secondary {
+            background: transparent;
+            color: var(--ink);
+        }
+
+        .secondary:hover {
+            color: white;
+        }
+
+        /* =========================================
+           6. INTRO, GALLERI & TRIN
+           ========================================= */
+        .intro {
+            padding: 75px 0;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            text-align: center;
+        }
+
+        .intro p {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 86px 0;
+        }
+
+        .section-head {
+            max-width: 710px;
+            margin-bottom: 35px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        .gallery figure {
+            margin: 0;
+            background: #e9e8df;
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .gallery img {
+            max-height: 520px;
+            width: auto;
+            box-shadow: 0 7px 20px #2222;
+        }
+
+        .gallery figcaption {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step {
+            border-top: 1px solid var(--oak);
+            padding-top: 20px;
+        }
+
+        .step .number {
+            font-family: Georgia, serif;
+            font-size: 2rem;
+            color: var(--green);
+        }
+
+        /* =========================================
+           7. PRODUKT & PRIS
+           ========================================= */
+        .product {
+            background: #eaece5;
+            padding: 85px 0;
+        }
+
+        .product-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        .product-box {
+            background: white;
+            padding: 36px;
+            border: 1px solid var(--line);
+        }
+
+        .price {
+            font-size: 2.2rem;
+            color: var(--ink);
+            font-weight: 700;
+            margin: 8px 0;
+        }
+
+        .small {
+            font-size: 0.8rem;
+        }
+
+        .product ul {
+            list-style: none;
+            padding: 0;
+            margin: 24px 0;
+        }
+
+        .product li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eaeae6;
+        }
+
+        .product li::before {
+            content: '✓';
+            color: var(--green);
+            margin-right: 12px;
+        }
+
+        /* =========================================
+           8. FAQ (Spørgsmål & Svar)
+           ========================================= */
+        .faq {
+            max-width: 740px;
+            margin: auto;
+        }
+
+        .faq details {
+            border-bottom: 1px solid var(--line);
+            padding: 15px 0;
+        }
+
+        .faq summary {
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+        .faq details p {
+            margin: 12px 0 4px;
+        }
+
+        /* =========================================
+           9. KONTAKT-SEKTION (Mobilvenlige knapper)
+           ========================================= */
+        .contact {
+            background: var(--ink);
+            color: white;
+            text-align: center;
+            padding: 82px 0;
+        }
+
+        .contact h2 {
+            color: white;
+        }
+
+        .contact p {
+            color: #d5dbd4;
+            max-width: 620px;
+            margin: 0 auto 25px;
+        }
+
+        .contact-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .contact .button {
+            background: white;
+            color: var(--ink);
+            border-color: white;
+        }
+
+        .contact .button:hover {
+            background: #e1e8dd;
+            border-color: #e1e8dd;
+        }
+
+        .contact .button.outline {
+            background: transparent;
+            color: white;
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .contact .button.outline:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: white;
+        }
+
+        /* =========================================
+           10. FOOTER
+           ========================================= */
+        footer {
+            background: #1d231f;
+            color: #cdd2cc;
+            padding: 35px 0;
+            font-size: 0.82rem;
+        }
+
+        footer .wrap {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        footer p {
+            color: #cdd2cc;
+            margin: 0;
+        }
+
+        .skip {
+            position: absolute;
+            top: -100px;
+            left: 10px;
+            background: white;
+            padding: 10px;
+            z-index: 10;
+        }
+
+        .skip:focus {
+            top: 10px;
+        }
+
+        /* =========================================
+           11. MOBILVISNING (Skærme under 720px)
+           ========================================= */
+        @media (max-width: 720px) {
+            .top {
+                flex-direction: column;
+                justify-content: center;
+                padding: 15px 0;
+            }
+            .nav {
+                gap: 14px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 47px 0;
+            }
+            .hero-gallery {
+                order: -1;
+                padding: 23px 17%;
+            }
+            .section {
+                padding: 60px 0;
+            }
+            .intro {
+                padding: 55px 0;
+            }
+            .gallery, .steps, .product-inner {
+                grid-template-columns: 1fr;
+            }
+            .product-inner {
+                gap: 24px;
+            }
+            .product {
+                padding: 55px 0;
+            }
+            .gallery figure {
+                padding: 20px;
+            }
+            .product-box {
+                padding: 25px;
+            }
+            .contact {
+                padding: 65px 0;
+            }
+            .contact-actions {
+                flex-direction: column;
+                max-width: 320px;
+                margin: 0 auto;
+            }
+            .contact-actions .button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
 </head>
 <body>
-<a class="skip" href="#main">Gå til indhold</a>
-<header><div class="wrap top"><a class="brand" href="#top" aria-label="Birk Studio, til toppen">BIRK STUDIO</a><nav class="nav" aria-label="Hovednavigation"><a href="#hjemvaerk">HJEMVÆRK</a><a href="#galleri">Galleri</a><a href="#saadan">Sådan fungerer det</a><a href="#bestil">Bestil</a></nav></div></header>
-<main id="main">
-<section class="wrap hero" id="top"><div class="hero-copy"><div class="eyebrow">BIRK STUDIO præsenterer · HJEMVÆRK</div><h1>Et sted.<br>En historie.<br>Et værk.</h1><p>Dit hus. Dit sommerhus. Eller stedet, du aldrig helt har glemt. Vi forvandler dit eget foto til en personlig arkitekturplakat med et roligt, nordisk udtryk.</p><a class="button" href="#galleri">Se værkerne</a></div><div class="hero-gallery"><div class="art-frame"><img src="praestegaardsvej.jpg" alt="Illustreret arkitekturplakat med røde murstensbygninger på Præstegårdsvej 11"></div><div class="art-caption">HJEMVÆRK · Præstegårdsvej 11</div></div></section>
-<section class="intro" id="hjemvaerk"><div class="wrap"><div class="eyebrow">HJEMVÆRK · Personlige arkitekturmotiver</div><h2>Nogle steder bliver hos os.</h2><p>Hjem er mere end mursten og vinduer. Det kan være duften af sommerhus, barndommens indkørsel eller huset, I netop er flyttet ind i. Med HJEMVÆRK får stedet sin egen plads på væggen.</p></div></section>
-<section class="wrap section" id="galleri"><div class="section-head"><div class="eyebrow">Udvalgte motiver</div><h2>Hvert hus har sin karakter.</h2><p>To forskellige huse. Hvert sit udtryk og sin historie, fortolket i samme rolige illustrationsunivers.</p></div><div class="gallery"><figure><img src="praestegaardsvej.jpg" alt="Nordisk illustration af Præstegårdsvej 11 med symmetrisk gårdsplads"><figcaption>Præstegårdsvej · Fole</figcaption></figure><figure><img src="genbo.jpg" alt="Nordisk illustration af murstenshus med stråtagslignende mørkt tag og grønne træer"><figcaption>Et hjem blandt træerne · Sønderjylland</figcaption></figure></div></section>
-<section class="wrap section" id="saadan"><div class="section-head"><div class="eyebrow">Fra foto til HJEMVÆRK</div><h2>Det behøver ikke være kompliceret.</h2><p>Du kender huset. Vi tager os af resten.</p></div><div class="steps"><div class="step"><div class="number">01</div><h3>Send dit foto</h3><p>Et eller to almindelige billeder er et godt udgangspunkt. Et mobilfoto i dagslys er ofte nok.</p></div><div class="step"><div class="number">02</div><h3>Vi skaber motivet</h3><p>Huset bliver fortolket som en personlig illustration. Vi arbejder med komposition, detaljer og et enkelt, nordisk udtryk.</p></div><div class="step"><div class="number">03</div><h3>Få det hjem</h3><p>Motivet trykkes og leveres indrammet sammen med matchende magnet og postkort.</p></div></div></section>
-<section class="product" id="pakken"><div class="wrap product-inner"><div><div class="eyebrow">Den komplette pakke</div><h2>Et motiv, flere måder at glædes over det på.</h2><p>Plakaten er hovedværket. Magneten er den lille hverdagsglæde. Postkortene er til dem, du gerne vil dele stedet med.</p><p class="small">Alle motiver er kunstneriske fortolkninger. Små detaljer kan afvige fra fotografiet.</p></div><div class="product-box"><div class="eyebrow">HJEMVÆRK · Indrammet sæt</div><h3>Din personlige adresseplakat</h3><div class="price">649 kr.</div><p class="small">Inkl. moms · eventuel fragt oplyses ved bestilling</p><ul><li>Personlig A3-arkitekturplakat</li><li>Egetræsramme med slagfast akrylglas</li><li>Matchende køleskabsmagnet</li><li>3 postkort med samme motiv</li><li>Adresse og stednavn efter ønske</li></ul><a class="button" href="#bestil">Spørg om dit HJEMVÆRK</a></div></div></section>
-<section class="wrap section"><div class="faq"><div class="eyebrow">Godt at vide</div><h2>Spørgsmål & svar</h2><details><summary>Skal jeg bruge et professionelt foto?</summary><p>Nej. Et klart mobilfoto i dagslys er normalt et fint udgangspunkt. Vi vurderer, om billedet egner sig til motivet.</p></details><details><summary>Er illustrationen fuldstændig identisk med huset?</summary><p>Nej. HJEMVÆRK er en kunstnerisk fortolkning med fokus på husets særpræg, genkendelighed og stemning.</p></details><details><summary>Kan jeg bestille et motiv af et tidligere hjem eller sommerhus?</summary><p>Ja, du kan også få fortolket et sted, du har en særlig tilknytning til. Du skal blot have tilladelse til at bruge det indsendte foto.</p></details><details><summary>Kan jeg vælge adresse eller stednavn på plakaten?</summary><p>Ja, vi aftaler teksten, så den passer til motivet.</p></details></div></section>
-<section class="contact" id="bestil"><div class="wrap"><div class="eyebrow" style="color:#c0ccbd">Et sted, du holder af?</div><h2>Lad os give det en plads på væggen.</h2><p>Send en kort besked, og fortæl hvilket hus eller sted du har i tankerne. Du behøver ikke have alt klar endnu.</p><a class="button" href="mailto:hej@birk-studio.dk?subject=Mit%20HJEMV%C3%86RK">Skriv til BIRK STUDIO</a><p class="small" style="margin:17px auto 0">Eller ring på <a href="tel:+4542645499">42 64 54 99</a></p></div></section>
-</main>
-<footer><div class="wrap"><div><strong>BIRK STUDIO</strong><p>v/Alexander Birk · Stampemøllevej 4, 6510 Gram</p><p>CVR 34956413</p></div><div><a href="mailto:hej@birk-studio.dk">hej@birk-studio.dk</a><br>© 2026 Birk Studio</div></div></footer>
-</body></html>
+
+    <a class="skip" href="#main">Gå til indhold</a>
+
+    <!-- HEADER & MENU -->
+    <header>
+        <div class="wrap top">
+            <a class="brand" href="#top" aria-label="Birk Studio, til toppen">BIRK STUDIO</a>
+            <nav class="nav" aria-label="Hovednavigation">
+                <a href="#hjemvaerk">HJEMVÆRK</a>
+                <a href="#galleri">Galleri</a>
+                <a href="#saadan">Sådan fungerer det</a>
+                <a href="#bestil">Bestil</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <!-- HERO-SEKTION -->
+        <section class="wrap hero" id="top">
+            <div class="hero-copy">
+                <div class="eyebrow">BIRK STUDIO præsenterer · HJEMVÆRK</div>
+                <h1>Et sted.<br>En historie.<br>Et værk.</h1>
+                <p>Dit hus. Dit sommerhus. Eller stedet, du aldrig helt har glemt. Vi forvandler dit eget foto til en personlig arkitekturplakat med et roligt, nordisk udtryk.</p>
+                <a class="button" href="#galleri">Se værkerne</a>
+            </div>
+
+            <div class="hero-gallery">
+                <div class="art-frame">
+                    <img src="praestegaardsvej.jpg" alt="Illustreret arkitekturplakat med røde murstensbygninger på Præstegårdsvej 11">
+                </div>
+                <div class="art-caption">HJEMVÆRK · Præstegårdsvej 11</div>
+            </div>
+        </section>
+
+        <!-- INTRO-SEKTION -->
+        <section class="intro" id="hjemvaerk">
+            <div class="wrap">
+                <div class="eyebrow">HJEMVÆRK · Personlige arkitekturmotiver</div>
+                <h2>Nogle steder bliver hos os.</h2>
+                <p>Hjem er mere end mursten og vinduer. Det kan være duften af sommerhus, barndommens indkørsel eller huset, I netop er flyttet ind i. Med HJEMVÆRK får stedet sin egen plads på væggen.</p>
+            </div>
+        </section>
+
+        <!-- GALLERI-SEKTION -->
+        <section class="wrap section" id="galleri">
+            <div class="section-head">
+                <div class="eyebrow">Udvalgte motiver</div>
+                <h2>Hvert hus har sin karakter.</h2>
+                <p>To forskellige huse. Hvert sit udtryk og sin historie, fortolket i samme rolige illustrationsunivers.</p>
+            </div>
+
+            <div class="gallery">
+                <figure>
+                    <img src="praestegaardsvej.jpg" alt="Nordisk illustration af Præstegårdsvej 11 med symmetrisk gårdsplads">
+                    <figcaption>Præstegårdsvej · Fole</figcaption>
+                </figure>
+                <figure>
+                    <img src="genbo.jpg" alt="Nordisk illustration af murstenshus med stråtagslignende mørkt tag og grønne træer">
+                    <figcaption>Et hjem blandt træerne · Sønderjylland</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- SÅDAN FUNGERER DET -->
+        <section class="wrap section" id="saadan">
+            <div class="section-head">
+                <div class="eyebrow">Fra foto til HJEMVÆRK</div>
+                <h2>Det behøver ikke være kompliceret.</h2>
+                <p>Du kender huset. Vi tager os af resten.</p>
+            </div>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="number">01</div>
+                    <h3>Send dit foto</h3>
+                    <p>Et eller to almindelige billeder er et godt udgangspunkt. Et mobilfoto i dagslys er ofte nok.</p>
+                </div>
+                <div class="step">
+                    <div class="number">02</div>
+                    <h3>Vi skaber motivet</h3>
+                    <p>Huset bliver fortolket som en personlig illustration. Vi arbejder med komposition, detaljer og et enkelt, nordisk udtryk.</p>
+                </div>
+                <div class="step">
+                    <div class="number">03</div>
+                    <h3>Få det hjem</h3>
+                    <p>Motivet trykkes og leveres indrammet sammen med matchende magnet og postkort.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUKT & PRIS -->
+        <section class="product" id="pakken">
+            <div class="wrap product-inner">
+                <div>
+                    <div class="eyebrow">Den komplette pakke</div>
+                    <h2>Et motiv, flere måder at glædes over det på.</h2>
+                    <p>Plakaten er hovedværket. Magneten er den lille hverdagsglæde. Postkortene er til dem, du gerne vil dele stedet med.</p>
+                    <p class="small">Alle motiver er kunstneriske fortolkninger. Små detaljer kan afvige fra fotografiet.</p>
+                </div>
+
+                <div class="product-box">
+                    <div class="eyebrow">HJEMVÆRK · Indrammet sæt</div>
+                    <h3>Din personlige adresseplakat</h3>
+                    <div class="price">649 kr.</div>
+                    <p class="small">Inkl. moms · eventuel fragt oplyses ved bestilling</p>
+                    <ul>
+                        <li>Personlig A3-arkitekturplakat</li>
+                        <li>Egetræsramme med slagfast akrylglas</li>
+                        <li>Matchende køleskabsmagnet</li>
+                        <li>3 postkort med samme motiv</li>
+                        <li>Adresse og stednavn efter ønske</li>
+                    </ul>
+                    <a class="button" href="#bestil">Spørg om dit HJEMVÆRK</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ (Spørgsmål & Svar) -->
+        <section class="wrap section">
+            <div class="faq">
+                <div class="eyebrow">Godt at vide</div>
+                <h2>Spørgsmål & svar</h2>
+
+                <details>
+                    <summary>Skal jeg bruge et professionelt foto?</summary>
+                    <p>Nej. Et klart mobilfoto i dagslys er normalt et fint udgangspunkt. Vi vurderer, om billedet egner sig til motivet.</p>
+                </details>
+
+                <details>
+                    <summary>Er illustrationen fuldstændig identisk med huset?</summary>
+                    <p>Nej. HJEMVÆRK er en kunstnerisk fortolkning med fokus på husets særpræg, genkendelighed og stemning.</p>
+                </details>
+
+                <details>
+                    <summary>Kan jeg bestille et motiv af et tidligere hjem eller sommerhus?</summary>
+                    <p>Ja, du kan også få fortolket et sted, du har en særlig tilknytning til. Du skal blot have tilladelse til at bruge det indsendte foto.</p>
+                </details>
+
+                <details>
+                    <summary>Kan jeg vælge adresse eller stednavn på plakaten?</summary>
+                    <p>Ja, vi aftaler teksten, så den passer til motivet.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- KONTAKT (Direkte smartphone-knapper) -->
+        <section class="contact" id="bestil">
+            <div class="wrap">
+                <div class="eyebrow" style="color: #c0ccbd">Et sted, du holder af?</div>
+                <h2>Lad os give det en plads på væggen.</h2>
+                <p>Send en kort besked, og fortæl hvilket hus eller sted du har i tankerne. Du behøver ikke have alt klar endnu.</p>
+
+                <div class="contact-actions">
+                    <a class="button" href="tel:+4542645499">Ring: 42 64 54 99</a>
+                    <a class="button outline" href="sms:+4542645499?body=Hej%20Alexander!%20Jeg%20vil%20gerne%20h%C3%B8re%20mere%20om%20et%20HJEMV%C3%86RK%20fra%20Birk%20Studio.">Send SMS</a>
+                    <a class="button outline" href="mailto:mister.birk@gmail.com?subject=Mit%20HJEMV%C3%86RK">Send e-mail</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="wrap">
+            <div>
+                <strong>BIRK STUDIO</strong>
+                <p>v/Alexander Birk · Stampemøllevej 4, 6510 Gram</p>
+                <p>CVR 34956413</p>
+            </div>
+            <div>
+                <a href="mailto:mister.birk@gmail.com">mister.birk@gmail.com</a><br>
+                © 2026 Birk Studio
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
