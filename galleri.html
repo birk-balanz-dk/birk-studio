@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Galleri med udvalgte HJEMVÆRK arkitekturplakater fra BIRK STUDIO.">
-    <title>Galleri | HJEMVÆRK · BIRK STUDIO</title>
+    <meta name="description" content="Galleri med udvalgte HJEMVÆRK arkitekturplakater og Vestkysten landskabsplakater fra BIRK STUDIO.">
+    <title>Galleri | HJEMVÆRK &amp; Vestkysten · BIRK STUDIO</title>
 
     <style>
         :root {
@@ -84,6 +84,15 @@
             margin-bottom: 16px;
         }
 
+        h2 {
+            font-family: Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 12px;
+        }
+
         p { color: var(--muted); }
 
         .page-head {
@@ -97,7 +106,17 @@
         }
 
         .gallery-section {
-            padding: 64px 0 86px;
+            padding: 64px 0;
+        }
+
+        .gallery-section.alt {
+            border-top: 1px solid var(--line);
+            padding-bottom: 86px;
+        }
+
+        .section-intro {
+            max-width: 680px;
+            margin-bottom: 36px;
         }
 
         .gallery-grid {
@@ -143,9 +162,6 @@
         }
 
         .cta-band h2 {
-            font-family: Georgia, serif;
-            font-weight: 400;
-            font-size: clamp(1.9rem, 3.5vw, 2.8rem);
             color: white;
             margin-bottom: 14px;
         }
@@ -227,19 +243,26 @@
     <main>
         <section class="page-head">
             <div class="wrap">
-                <div class="eyebrow">HJEMVÆRK · Udvalgte værker</div>
+                <div class="eyebrow">BIRK STUDIO · Udvalgte værker</div>
                 <h1>Galleri</h1>
-                <p>Hvert hus har sin egen historie, lys og karakter. Her er et udvalg af motiver skabt ud fra almindelige fotos – fortolket i vores rolige, nordiske udtryk.</p>
+                <p>Fra personlige arkitekturportrætter af dit eget hjem til stiliserede, nordiske kystmotiver klar til væggen.</p>
             </div>
         </section>
 
-        <section class="wrap gallery-section">
+        <!-- SEKTION 1: HJEMVÆRK (Skræddersyet) -->
+        <section class="wrap gallery-section" id="hjemvaerk">
+            <div class="section-intro">
+                <div class="eyebrow">HJEMVÆRK · Skræddersyet</div>
+                <h2>Personlige huse</h2>
+                <p>Skabt ud fra dine egne fotos og opsat med adresse, by/sogn og præcise koordinater. Leveres som A3-kunsttryk i egetræsramme til <strong>850 kr.</strong></p>
+            </div>
+
             <div class="gallery-grid">
                 <figure>
                     <img src="praestegaardsvej.jpg" alt="Nordisk illustration af Præstegårdsvej 11 med symmetrisk gårdsplads">
                     <figcaption>
                         Præstegårdsvej 11
-                        <span>Fole · Røde mursten & gårdsplads</span>
+                        <span>Fole · Røde mursten &amp; gårdsplads</span>
                     </figcaption>
                 </figure>
 
@@ -247,7 +270,7 @@
                     <img src="genbo.jpg" alt="Nordisk illustration af murstenshus med mørkt tag og grønne træer">
                     <figcaption>
                         Et hjem blandt træerne
-                        <span>Sønderjylland · Natur & ro</span>
+                        <span>Sønderjylland · Natur &amp; ro</span>
                     </figcaption>
                 </figure>
 
@@ -255,10 +278,31 @@
             </div>
         </section>
 
+        <!-- SEKTION 2: VESTKYSTEN (Nordiske landskaber) -->
+        <section class="wrap gallery-section alt" id="vestkysten">
+            <div class="section-intro">
+                <div class="eyebrow">Vestkysten · Nordiske landskaber</div>
+                <h2>Kyst &amp; klitter</h2>
+                <p>Stiliserede motiver i klassisk nordisk plakatstil – skabt til stuen, entreen eller sommerhuset. Klar til ophængning i egetræsramme.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <figure>
+                    <img src="vestkyst-1.jpg" alt="Stiliseret nordisk plakat af den danske vestkyst med klitter, marehalm og solnedgang">
+                    <figcaption>
+                        Vestkysten I
+                        <span>Klitter, marehalm &amp; aftenslys</span>
+                    </figcaption>
+                </figure>
+
+                <!-- Kopiér en <figure>-blok herunder, når du har flere kystmotiver klar -->
+            </div>
+        </section>
+
         <section class="cta-band">
             <div class="wrap">
-                <h2>Skal dit hus være det næste?</h2>
-                <p>Send blot et almindeligt foto i dagslys, så vender vi tilbage med en uforpligtende snak om motivet.</p>
+                <h2>Skal et særligt sted have sin plads på væggen?</h2>
+                <p>Send en kort besked eller et almindeligt foto i dagslys, så vender vi tilbage med en uforpligtende snak om dit motiv.</p>
                 <a class="button" href="index.html#bestil">Kontakt Birk Studio</a>
             </div>
         </section>
