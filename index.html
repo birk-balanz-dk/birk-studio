@@ -96,6 +96,10 @@
             text-decoration: none;
         }
 
+        .nav a:hover {
+            color: var(--green);
+        }
+
         /* =========================================
            3. TYPOGRAFI
            ========================================= */
@@ -214,7 +218,7 @@
         }
 
         /* =========================================
-           6. INTRO, GALLERI & TRIN
+           6. INTRO, GALLERI-TEASER & TRIN
            ========================================= */
         .intro {
             padding: 75px 0;
@@ -265,6 +269,11 @@
             text-align: center;
         }
 
+        .gallery-cta {
+            margin-top: 32px;
+            text-align: center;
+        }
+
         .steps {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -283,7 +292,45 @@
         }
 
         /* =========================================
-           7. PRODUKT & PRIS
+           7. OM BIRK STUDIO (Side 3-stil, privat fokus)
+           ========================================= */
+        .about {
+            border-top: 1px solid var(--line);
+            padding: 86px 0;
+        }
+
+        .about-inner {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 50px;
+            align-items: center;
+            max-width: 880px;
+            margin: auto;
+        }
+
+        .about-portrait {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center top;
+            border: 6px solid #e9e8df;
+            box-shadow: 0 10px 24px #1a211c1a;
+            margin: auto;
+        }
+
+        .about-quote {
+            margin-top: 24px;
+            padding: 16px 22px;
+            background: #eaece5;
+            border-left: 3px solid var(--oak);
+            font-style: italic;
+            color: var(--ink);
+            font-size: 0.98rem;
+        }
+
+        /* =========================================
+           8. PRODUKT & PRIS
            ========================================= */
         .product {
             background: #eaece5;
@@ -332,7 +379,7 @@
         }
 
         /* =========================================
-           8. FAQ (Spørgsmål & Svar)
+           9. FAQ (Spørgsmål & Svar)
            ========================================= */
         .faq {
             max-width: 740px;
@@ -354,7 +401,7 @@
         }
 
         /* =========================================
-           9. KONTAKT-SEKTION (Mobilvenlige knapper)
+           10. KONTAKT-SEKTION (Mobilvenlige knapper)
            ========================================= */
         .contact {
             background: var(--ink);
@@ -404,7 +451,7 @@
         }
 
         /* =========================================
-           10. FOOTER
+           11. FOOTER
            ========================================= */
         footer {
             background: #1d231f;
@@ -439,7 +486,7 @@
         }
 
         /* =========================================
-           11. MOBILVISNING (Skærme under 720px)
+           12. MOBILVISNING (Skærme under 720px)
            ========================================= */
         @media (max-width: 720px) {
             .top {
@@ -460,14 +507,21 @@
                 order: -1;
                 padding: 23px 17%;
             }
-            .section {
+            .section, .about {
                 padding: 60px 0;
             }
             .intro {
                 padding: 55px 0;
             }
-            .gallery, .steps, .product-inner {
+            .gallery, .steps, .product-inner, .about-inner {
                 grid-template-columns: 1fr;
+            }
+            .about-inner {
+                gap: 28px;
+                text-align: center;
+            }
+            .about-quote {
+                text-align: left;
             }
             .product-inner {
                 gap: 24px;
@@ -509,10 +563,11 @@
     <!-- HEADER & MENU -->
     <header>
         <div class="wrap top">
-            <a class="brand" href="#top" aria-label="Birk Studio, til toppen">BIRK STUDIO</a>
+            <a class="brand" href="index.html" aria-label="Birk Studio, forside">BIRK STUDIO</a>
             <nav class="nav" aria-label="Hovednavigation">
                 <a href="#hjemvaerk">HJEMVÆRK</a>
-                <a href="#galleri">Galleri</a>
+                <a href="galleri.html">Galleri</a>
+                <a href="#om">Om Birk Studio</a>
                 <a href="#saadan">Sådan fungerer det</a>
                 <a href="#bestil">Bestil</a>
             </nav>
@@ -527,7 +582,7 @@
                 <div class="eyebrow">BIRK STUDIO præsenterer · HJEMVÆRK</div>
                 <h1>Et sted.<br>En historie.<br>Et værk.</h1>
                 <p>Dit hus. Dit sommerhus. Eller stedet, du aldrig helt har glemt. Vi forvandler dit eget foto til en personlig arkitekturplakat med et roligt, nordisk udtryk.</p>
-                <a class="button" href="#galleri">Se værkerne</a>
+                <a class="button" href="galleri.html">Se galleriet</a>
             </div>
 
             <div class="hero-gallery">
@@ -547,7 +602,7 @@
             </div>
         </section>
 
-        <!-- GALLERI-SEKTION -->
+        <!-- GALLERI-SEKTION (Udvalgte motiver + link til fuldt galleri) -->
         <section class="wrap section" id="galleri">
             <div class="section-head">
                 <div class="eyebrow">Udvalgte motiver</div>
@@ -561,9 +616,32 @@
                     <figcaption>Præstegårdsvej · Fole</figcaption>
                 </figure>
                 <figure>
-                    <img src="genbo.jpg" alt="Nordisk illustration af murstenshus med stråtagslignende mørkt tag og grønne træer">
+                    <img src="genbo.jpg" alt="Nordisk illustration af murstenshus med mørkt tag og grønne træer">
                     <figcaption>Et hjem blandt træerne · Sønderjylland</figcaption>
                 </figure>
+            </div>
+
+            <div class="gallery-cta">
+                <a class="button secondary" href="galleri.html">Se hele galleriet</a>
+            </div>
+        </section>
+
+        <!-- OM BIRK STUDIO -->
+        <section class="about" id="om">
+            <div class="wrap about-inner">
+                <div>
+                    <!-- Ret filnavnet hvis dit portrætbillede hedder noget andet -->
+                    <img class="about-portrait" src="alexander-birk.jpg" alt="Portræt af Alexander Birk fra Birk Studio">
+                </div>
+                <div>
+                    <div class="eyebrow">Om Birk Studio</div>
+                    <h2>Håndværk bag hvert enkelt værk.</h2>
+                    <p>Bag HJEMVÆRK står <strong>Alexander Birk</strong> – med <strong>over 25 års erfaring i tryk- og den grafiske branche</strong> og en lang række magasiner, brochurer, foldere og tryksager bag mig.</p>
+                    <p>Det betyder, at du ikke bare får et billede af et hus, men gennemarbejdet håndværk i hele kæden: fra fortolkning og komposition over typografi og layout til den endelige trykkvalitet og indramning.</p>
+                    <div class="about-quote">
+                        Hvert HJEMVÆRK skabes individuelt til det enkelte hus – et personligt stykke håndværk, der varer ved på væggen.
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -584,42 +662,43 @@
                 <div class="step">
                     <div class="number">02</div>
                     <h3>Vi skaber motivet</h3>
-                    <p>Huset bliver fortolket som en personlig illustration. Vi arbejder med komposition, detaljer og et enkelt, nordisk udtryk.</p>
+                    <p>Dit foto forvandles til en stilren arkitekturillustration. Vi arbejder med komposition, detaljer og et roligt, nordisk udtryk.</p>
                 </div>
-                <div class="step">
-                    <div class="number">03</div>
-                    <h3>Få det hjem</h3>
-                    <p>Motivet trykkes og leveres indrammet sammen med matchende magnet og postkort.</p>
-                </div>
+               <div class="step">
+    <div class="number">03</div>
+    <h3>Få det hjem</h3>
+    <p>Motivet trykkes i A3 og leveres klar til ophængning i en flot egetræsramme.</p>
+</div>
+
             </div>
         </section>
 
         <!-- PRODUKT & PRIS -->
         <section class="product" id="pakken">
-            <div class="wrap product-inner">
-                <div>
-                    <div class="eyebrow">Den komplette pakke</div>
-                    <h2>Et motiv, flere måder at glædes over det på.</h2>
-                    <p>Plakaten er hovedværket. Magneten er den lille hverdagsglæde. Postkortene er til dem, du gerne vil dele stedet med.</p>
-                    <p class="small">Alle motiver er kunstneriske fortolkninger. Små detaljer kan afvige fra fotografiet.</p>
-                </div>
+    <div class="wrap product-inner">
+        <div>
+            <div class="eyebrow">Klar til væggen</div>
+            <h2>Et personligt værk, der varer ved.</h2>
+            <p>Du modtager dit motiv som et skarpt A3-kunsttryk, monteret i en klassisk egetræsramme – lige til at hænge op eller give videre som en helt særlig gave.</p>
+            <p class="small">Alle motiver er kunstneriske fortolkninger. Små detaljer kan afvige fra fotografiet.</p>
+        </div>
 
-                <div class="product-box">
-                    <div class="eyebrow">HJEMVÆRK · Indrammet sæt</div>
-                    <h3>Din personlige adresseplakat</h3>
-                    <div class="price">649 kr.</div>
-                    <p class="small">Inkl. moms · eventuel fragt oplyses ved bestilling</p>
-                    <ul>
-                        <li>Personlig A3-arkitekturplakat</li>
-                        <li>Egetræsramme med slagfast akrylglas</li>
-                        <li>Matchende køleskabsmagnet</li>
-                        <li>3 postkort med samme motiv</li>
-                        <li>Adresse og stednavn efter ønske</li>
-                    </ul>
-                    <a class="button" href="#bestil">Spørg om dit HJEMVÆRK</a>
-                </div>
-            </div>
-        </section>
+        <div class="product-box">
+            <div class="eyebrow">HJEMVÆRK · Indrammet</div>
+            <h3>Din personlige adresseplakat</h3>
+            <div class="price">390 kr.</div>
+            <p class="small">Inkl. moms · eventuel fragt oplyses ved bestilling</p>
+            <ul>
+                <li>Personlig A3-arkitekturplakat</li>
+                <li>Egetræsramme med slagfast akrylglas</li>
+                <li>Adresse og stednavn efter ønske</li>
+                <li>Klar til ophængning</li>
+            </ul>
+            <a class="button" href="#bestil">Spørg om dit HJEMVÆRK</a>
+        </div>
+    </div>
+</section>
+
 
         <!-- FAQ (Spørgsmål & Svar) -->
         <section class="wrap section">
