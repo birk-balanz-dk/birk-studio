@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Skjult for søgemaskiner, så kun mæglere med direkte link ser siden -->
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="HJEMVÆRK by BIRK STUDIO – En personlig overdragelsesgave til ejendomsmæglere.">
+    <title>For Ejendomsmæglere | HJEMVÆRK by BIRK STUDIO</title>
+
+    <style>
+        /* =========================================
+           1. FARVER & GRUNDLÆGGENDE INDSTILLINGER
+           (Matcher index.html)
+           ========================================= */
+        :root {
+            --paper: #f8f6f1;
+            --ink: #2b302b;
+            --muted: #606861;
+            --green: #42584c;
+            --oak: #b59a76;
+            --line: #deded5;
+            --white: #fff;
+            --soft-bg: #eaece5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button, a {
+            touch-action: manipulation;
+        }
+
+        :focus-visible {
+            outline: 3px solid #a17f43;
+            outline-offset: 4px;
+        }
+
+        .wrap {
+            width: min(1100px, calc(100% - 40px));
+            margin: auto;
+        }
+
+        /* =========================================
+           2. HEADER (Enkel & fokuseret – ingen privatmenu)
+           ========================================= */
+        header {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .top {
+            min-height: 85px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 1.15rem;
+            font-weight: 750;
+            letter-spacing: 0.19em;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .nav {
+            display: flex;
+            gap: 22px;
+            font-size: 0.88rem;
+        }
+
+        .nav a {
+            text-decoration: none;
+        }
+
+        .nav a:hover {
+            color: var(--green);
+        }
+
+        /* =========================================
+           3. TYPOGRAFI
+           ========================================= */
+        .eyebrow {
+            font-size: 0.73rem;
+            letter-spacing: 0.19em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--green);
+            margin-bottom: 10px;
+        }
+
+        h1, h2, h3, p {
+            margin-top: 0;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(2.6rem, 5.5vw, 4.8rem);
+            letter-spacing: -0.04em;
+            line-height: 1.08;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(1.9rem, 3.8vw, 3.1rem);
+            font-weight: 400;
+            line-height: 1.14;
+            letter-spacing: -0.03em;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        p {
+            color: var(--muted);
+        }
+
+        /* =========================================
+           4. KNAPPER
+           ========================================= */
+        .button {
+            display: inline-block;
+            background: var(--ink);
+            color: white;
+            text-decoration: none;
+            border: 1px solid var(--ink);
+            padding: 13px 25px;
+            font-weight: 650;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .button:hover {
+            background: var(--green);
+            border-color: var(--green);
+        }
+
+        /* =========================================
+           5. HERO-SEKTION
+           ========================================= */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: clamp(28px, 5vw, 80px);
+            padding: 72px 0;
+        }
+
+        .hero-copy > p {
+            font-size: 1.12rem;
+            margin-bottom: 28px;
+        }
+
+        .hero-gallery {
+            background: #e7e7dc;
+            padding: 34px 12%;
+            box-shadow: inset 0 0 0 1px #ddddcf;
+        }
+
+        .art-frame {
+            background: #c5ab87;
+            padding: 9px;
+            box-shadow: 0 15px 32px #1a211c33;
+            max-width: 400px;
+            margin: auto;
+        }
+
+        .art-frame img {
+            width: 100%;
+            height: auto;
+            border: 14px solid #fcfcfa;
+            background: white;
+        }
+
+        .art-caption {
+            text-align: center;
+            font-size: 0.76rem;
+            color: var(--muted);
+            margin-top: 14px;
+        }
+
+        /* =========================================
+           6. QUOTE-BANNER ("Hvorfor give et HJEMVÆRK?")
+           ========================================= */
+        .intro {
+            padding: 72px 0;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            text-align: center;
+        }
+
+        .highlight-box {
+            max-width: 720px;
+            margin: 26px auto 0;
+            padding: 22px 28px;
+            background: var(--soft-bg);
+            border-top: 1px solid var(--oak);
+            border-bottom: 1px solid var(--oak);
+            color: var(--ink);
+            font-size: 1.08rem;
+        }
+
+        .highlight-box strong {
+            display: block;
+            margin-top: 6px;
+        }
+
+        /* =========================================
+           7. 3 FORDELE (fra Side 2)
+           ========================================= */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-head {
+            max-width: 700px;
+            margin-bottom: 40px;
+        }
+
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .benefit-card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            padding: 28px;
+        }
+
+        .benefit-card .number {
+            font-family: Georgia, serif;
+            font-size: 1.8rem;
+            color: var(--green);
+            margin-bottom: 10px;
+        }
+
+        /* =========================================
+           8. MÆGLERPAKKEN (Indhold & oversigt)
+           ========================================= */
+        .product {
+            background: var(--soft-bg);
+            padding: 80px 0;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .product-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .product-box {
+            background: var(--white);
+            padding: 36px;
+            border: 1px solid var(--line);
+        }
+
+        .product-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 22px 0;
+        }
+
+        .product-box li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eaeae6;
+            color: var(--ink);
+        }
+
+        .product-box li::before {
+            content: '✓';
+            color: var(--green);
+            font-weight: 700;
+            margin-right: 12px;
+        }
+
+        .small {
+            font-size: 0.84rem;
+            color: var(--muted);
+        }
+
+        /* =========================================
+           9. SÅDAN FUNGERER DET (3 enkle trin for mægleren)
+           ========================================= */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step {
+            border-top: 1px solid var(--oak);
+            padding-top: 20px;
+        }
+
+        .step .number {
+            font-family: Georgia, serif;
+            font-size: 2rem;
+            color: var(--green);
+        }
+
+        /* =========================================
+           10. OM BIRK STUDIO
+           ========================================= */
+        .about {
+            border-top: 1px solid var(--line);
+            padding: 80px 0;
+        }
+
+        .about-inner {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 50px;
+            align-items: center;
+            max-width: 880px;
+            margin: auto;
+        }
+
+        .about-portrait {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center top;
+            border: 6px solid #e9e8df;
+            box-shadow: 0 10px 24px #1a211c1a;
+            margin: auto;
+        }
+
+        .about-quote {
+            margin-top: 22px;
+            padding: 16px 22px;
+            background: var(--soft-bg);
+            border-left: 3px solid var(--oak);
+            font-style: italic;
+            color: var(--ink);
+            font-size: 0.98rem;
+        }
+
+        /* =========================================
+           11. KONTAKT-SEKTION (Direkte B2B-CTA)
+           ========================================= */
+        .contact {
+            background: var(--ink);
+            color: white;
+            text-align: center;
+            padding: 82px 0;
+        }
+
+        .contact h2 {
+            color: white;
+        }
+
+        .contact p {
+            color: #d5dbd4;
+            max-width: 620px;
+            margin: 0 auto 26px;
+        }
+
+        .contact-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .contact .button {
+            background: white;
+            color: var(--ink);
+            border-color: white;
+        }
+
+        .contact .button:hover {
+            background: #e1e8dd;
+            border-color: #e1e8dd;
+        }
+
+        .contact .button.outline {
+            background: transparent;
+            color: white;
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .contact .button.outline:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: white;
+        }
+
+        /* =========================================
+           12. FOOTER
+           ========================================= */
+        footer {
+            background: #1d231f;
+            color: #cdd2cc;
+            padding: 35px 0;
+            font-size: 0.82rem;
+        }
+
+        footer .wrap {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        footer p {
+            color: #cdd2cc;
+            margin: 0;
+        }
+
+        /* =========================================
+           13. MOBILVISNING
+           ========================================= */
+        @media (max-width: 720px) {
+            .top {
+                flex-direction: column;
+                justify-content: center;
+                padding: 15px 0;
+            }
+            .nav {
+                gap: 14px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero,
+            .benefits,
+            .product-inner,
+            .steps,
+            .about-inner {
+                grid-template-columns: 1fr;
+            }
+            .hero {
+                padding: 45px 0;
+            }
+            .hero-gallery {
+                order: -1;
+                padding: 23px 14%;
+            }
+            .section, .about, .product, .intro {
+                padding: 55px 0;
+            }
+            .about-inner {
+                gap: 26px;
+                text-align: center;
+            }
+            .about-quote {
+                text-align: left;
+            }
+            .product-box {
+                padding: 24px;
+            }
+            .contact-actions {
+                flex-direction: column;
+                max-width: 320px;
+                margin: 0 auto;
+            }
+            .contact-actions .button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="wrap top">
+            <span class="brand">HJEMVÆRK <span style="font-weight: 400; letter-spacing: 0.12em; font-size: 0.82rem; color: var(--muted);">by BIRK STUDIO</span></span>
+            <nav class="nav" aria-label="Sektioner">
+                <a href="#hvorfor">Hvorfor HJEMVÆRK</a>
+                <a href="#pakken">Mæglerpakken</a>
+                <a href="#proces">Sådan fungerer det</a>
+                <a href="#kontakt">Kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="wrap hero">
+            <div class="hero-copy">
+                <div class="eyebrow">Til ejendomsmæglere · En særlig afslutning på bolighandlen</div>
+                <h1>Giv mere end nøglerne.</h1>
+                <p>Fra et enkelt boligfoto i salgsopstillingen til en personlig overdragelsesgave med varig betydning. Et minde, der varer ved.</p>
+                <a class="button" href="#kontakt">Book en uforpligtende samtale</a>
+            </div>
+
+            <div class="hero-gallery">
+                <div class="art-frame">
+                    <!-- Brug et af dine flotte huseksempler her -->
+                    <img src="praestegaardsvej.jpg" alt="HJEMVÆRK arkitekturillustration i egetræsramme">
+                </div>
+                <div class="art-caption">Eksempel · A3-kunsttryk indrammet i naturligt egetræ</div>
+            </div>
+        </section>
+
+        <!-- HVORFOR GIVE ET HJEMVÆRK -->
+        <section class="intro" id="hvorfor">
+            <div class="wrap">
+                <div class="eyebrow">Hvorfor give et HJEMVÆRK?</div>
+                <h2>En afslutning, der huskes.</h2>
+                <div class="highlight-box">
+                    En flaske vin bliver drukket. En buket blomster visner på en uge.
+                    <strong>Et HJEMVÆRK kommer op at hænge på væggen – og bliver siddende i årevis.</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3 KERNEFORDELE -->
+        <section class="wrap section">
+            <div class="benefits">
+                <div class="benefit-card">
+                    <div class="number">01</div>
+                    <h3>Står fremme – helt uden reklame</h3>
+                    <p>Billedet er rent, nordisk og uden et dominerende mæglerlogo. Det er en personlig gave, køberen faktisk har lyst til at hænge op i stuen eller entréen.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="number">02</div>
+                    <h3>Den naturlige anbefaling</h3>
+                    <p>Når gæster spørger: <em>“Hvor har I det flotte billede af huset fra?”</em>, er svaret helt naturligt: <em>“Det fik vi af vores mægler, da vi købte huset.”</em></p>
+                </div>
+                <div class="benefit-card">
+                    <div class="number">03</div>
+                    <h3>Daglig synlighed i hverdagen</h3>
+                    <p>Den medfølgende køleskabsmagnet og de matchende postkort gør, at både motivet og den gode oplevelse lever videre fra dag ét i det nye hjem.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INDHOLD AF MÆGLERPAKKEN -->
+        <section class="product" id="pakken">
+            <div class="wrap product-inner">
+                <div>
+                    <div class="eyebrow">Indhold af HJEMVÆRK-sættet</div>
+                    <h2>En fuldendt gaveoplevelse klar til nøgleoverdragelsen.</h2>
+                    <p>En personlig gave, der sætter et smukt punktum for bolighandlen og markerer begyndelsen på et nyt kapitel – uden at I skal bruge tid på produktion eller indpakning.</p>
+                    <p class="small">Intet masseprodukt – hvert HJEMVÆRK skabes enkeltvis efter aftale.</p>
+                </div>
+
+                <div class="product-box">
+                    <div class="eyebrow">Mæglerpakken</div>
+                    <h3>Det samlede overdragelsessæt</h3>
+                    <ul>
+                        <li>Personligt A3-kunsttryk af kundens hus</li>
+                        <li>Elegant indramning i naturligt egetræ</li>
+                        <li>Matchende køleskabsmagnet</li>
+                        <li>3 matchende postkort</li>
+                        <li>Leveres gaveklar i stofmulepose med jeres eget mæglerlogo og tekst</li>
+                    </ul>
+                    <p class="small"><em>Vi tager kun et begrænset antal samarbejdspartnere ind for at sikre kvalitet og personlig levering.</em></p>
+                    <a class="button" href="#kontakt" style="margin-top: 10px;">Hør om samarbejde &amp; priser</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SÅ ENKELT ER DET FOR JER -->
+        <section class="wrap section" id="proces">
+            <div class="section-head">
+                <div class="eyebrow">Processen</div>
+                <h2>Så enkelt er det for jer.</h2>
+                <p>I skal ikke ændre jeres arbejdsgang eller bruge tid på at lede efter billeder.</p>
+            </div>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="number">01</div>
+                    <h3>Oplys blot adressen</h3>
+                    <p>I oplyser blot adressen (eller sender et link til sagen) – vi finder selv det bedste billede i salgsopstillingen, så I ikke skal bruge tid på det.</p>
+                </div>
+                <div class="step">
+                    <div class="number">02</div>
+                    <h3>Vi skaber illustrationen</h3>
+                    <p>Birk Studio forvandler boligbilledet til en stilren arkitekturillustration, klargør trykfiler og producerer A3-kunsttryk i egetræsramme, magnet og postkort.</p>
+                </div>
+                <div class="step">
+                    <div class="number">03</div>
+                    <h3>Klar i mulepose med jeres logo</h3>
+                    <p>Det samlede sæt leveres klar til nøgleoverdragelsen i en stofmulepose med jeres eget mæglerlogo og tekst – en fuldendt gaveoplevelse.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- OM BIRK STUDIO -->
+        <section class="about" id="om">
+            <div class="wrap about-inner">
+                <div>
+                    <img class="about-portrait" src="alexander-birk.png" alt="Portræt af Alexander Birk fra Birk Studio">
+                </div>
+                <div>
+                    <div class="eyebrow">Om Birk Studio</div>
+                    <h2>Over 25 års håndværk i tryk &amp; grafik.</h2>
+                    <p>Bag HJEMVÆRK står <strong>Alexander Birk</strong> – med <strong>over 25 års erfaring i tryk- og den grafiske branche</strong> og en lang række magasiner, brochurer, foldere og tryksager bag mig.</p>
+                    <p>Det betyder, at du som mægler ikke bare får en fin idé, men gennemarbejdet håndværk i hele kæden: fra den første arkitektoniske illustration over typografi og layout til den endelige trykkvalitet og indramning.</p>
+                    <div class="about-quote">
+                        Hvert HJEMVÆRK skabes individuelt til det enkelte hus – et personligt stykke håndværk, der varer ved på væggen.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KONTAKT (Direkte B2B-CTA) -->
+        <section class="contact" id="kontakt">
+            <div class="wrap">
+                <div class="eyebrow" style="color: #c0ccbd">Samarbejde</div>
+                <h2>Giv mere end nøglerne – sæt et smukt og varigt punktum.</h2>
+                <p>Kontakt os for en uforpligtende samtale om, hvordan HJEMVÆRK kan blive jeres faste overdragelsesgave – og få fremvist en fysisk prøvemappe.</p>
+
+                <div class="contact-actions">
+                    <a class="button" href="tel:+4542645499">Ring: 42 64 54 99</a>
+                    <a class="button outline" href="mailto:mister.birk@gmail.com?subject=Samarbejde%20om%20HJEMV%C3%86RK%20til%20ejendomsm%C3%A6gler">Send e-mail</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="wrap">
+            <div>
+                <strong>HJEMVÆRK by BIRK STUDIO</strong>
+                <p>v/Alexander Birk · Stampemøllevej 4, 6510 Gram · CVR 34956413</p>
+            </div>
+            <div>
+                <a href="mailto:mister.birk@gmail.com">mister.birk@gmail.com</a> · 42 64 54 99<br>
+                © 2027 Birk Studio
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
